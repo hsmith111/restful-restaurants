@@ -69,7 +69,25 @@ router.get("/:id", (req, res) => {
 /**
  * Feature 8: Adding to your list of starred restaurants.
  */
+router.post("/", (req, res) => {
+  const { body } = req;
+  const { id: restaurantId, comment } = body;
+  const restaurant = ALL_RESTAURANTS.find((restaurant) => restaurant.id === restaurantId);
 
+  // Generate a unique ID for the new restaurant.
+  const newId = uuidv4();
+  const newStarredRestaurant = {
+    id: newId,
+    restaurantId: restaurant.id,
+    name: restaurant.name,
+    comment,
+  };
+
+  // Add the new restaurant to the list of restaurants.
+  STARRED_RESTAURANTS.push(newStarredRestaurant);
+
+  res.json(newStarredRestaurant);
+});
 
 
 /**
