@@ -11,11 +11,13 @@ let STARRED_RESTAURANTS = [
   {
     id: "a7272cd9-26fb-44b5-8d53-9781f55175a1",
     restaurantId: "869c848c-7a58-4ed6-ab88-72ee2e8e677c",
+    name: "Pho Vinason",
     comment: "Best pho in NYC",
   },
   {
     id: "8df59b21-2152-4f9b-9200-95c19aa88226",
     restaurantId: "e8036613-4b72-46f6-ab5e-edd2fc7c4fe4",
+    name: "Fremont Bowl Sushi",
     comment: "Their lunch special is the best!",
   },
 ];
