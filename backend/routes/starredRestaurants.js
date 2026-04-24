@@ -93,7 +93,23 @@ router.post("/", (req, res) => {
 /**
  * Feature 9: Deleting from your list of starred restaurants.
  */
+router.delete("/:id", (req, res) => {
+  const { id } = req.params;
 
+  const newListOfRestaurants = STARRED_RESTAURANTS.filter(
+      (restaurant) => restaurant.id !== id
+  );
+
+  // The user tried to delete a restaurant that doesn't exist.
+  if (STARRED_RESTAURANTS.length === newListOfRestaurants.length) {
+    res.sendStatus(404);
+    return;
+  }
+
+  STARRED_RESTAURANTS = newListOfRestaurants;
+  console.log(res.statusCode);
+  res.sendStatus(200);
+});
 
 /**
  * Feature 10: Updating your comment of a starred restaurant.
